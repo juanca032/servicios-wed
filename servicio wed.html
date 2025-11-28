@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Servicios de Programación | Juan Camilo</title>
+  <meta name="description" content="Desarrollo web, aplicaciones y mantenimiento. Diseño responsivo y SEO básico." />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0f1724;    /* azul muy oscuro */
+      --card:#0b1220;
+      --accent:#06b6d4; /* cian */
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#071029);color:#e6eef6}
+    .container{max-width:1100px;margin:0 auto;padding:28px}
+
+    /* NAV */
+    header{backdrop-filter: blur(6px);position:sticky;top:14px;padding:10px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:12px}
+    .nav{display:flex;gap:18px;align-items:center;justify-content:space-between}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:800;color:#061223}
+    nav a{color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:10px}
+    nav a.primary{background:linear-gradient(90deg,var(--accent),#7c3aed);color:#041022}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin:44px 0}
+    .hero-left h1{font-size:36px;margin:0 0 8px;line-height:1.05}
+    .lead{color:var(--muted);margin-bottom:18px}
+    .cta-group{display:flex;gap:12px}
+    .btn{padding:12px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:600}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),#7c3aed);color:#041022}
+
+    .card{background:linear-gradient(180deg,var(--card),rgba(255,255,255,0.02));padding:18px;border-radius:14px;box-shadow:0 8px 30px rgba(2,6,23,0.6)}
+
+    /* SERVICES */
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0}
+    .service h3{margin:0 0 6px}
+    .service p{color:var(--muted);margin:0}
+
+    /* PORTFOLIO */
+    .portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+    .portfolio-item{border-radius:12px;overflow:hidden;position:relative;min-height:140px}
+    .portfolio-item img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(10%) contrast(1.02)}
+    .portfolio-overlay{position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(2,6,23,0.6));display:flex;align-items:flex-end;padding:12px;color:#fff}
+
+    /* ABOUT & CONTACT */
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0}
+    form label{display:block;margin-bottom:6px;color:var(--muted);font-size:14px}
+    input,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    textarea{min-height:140px}
+
+    footer{margin:28px 0;color:var(--muted);font-size:14px;text-align:center}
+
+    /* responsive */
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr;}
+      .services{grid-template-columns:repeat(2,1fr)}
+      .portfolio-grid{grid-template-columns:repeat(2,1fr)}
+      .two-col{grid-template-columns:1fr}
+    }
+    @media(max-width:560px){
+      .services{grid-template-columns:1fr}
+      .portfolio-grid{grid-template-columns:1fr}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .tag{display:inline-block;padding:6px 8px;background:var(--glass);border-radius:999px;font-size:13px}
+
+    /* floating whatsapp */
+    .whatsapp{position:fixed;right:18px;bottom:18px;background:linear-gradient(90deg,#25D366,#06b6d4);width:60px;height:60px;border-radius:999px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(3,7,18,0.6);z-index:60}
+    .whatsapp a{color:#041022;font-weight:700;text-decoration:none}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="card">
+      <div class="nav">
+        <div class="brand">
+          <div class="logo">JC</div>
+          <div>
+            <div style="font-weight:700">Juan Camilo — Desarrollador Web</div>
+            <div class="muted" style="font-size:13px">Creando experiencias digitales rápidas y accesibles</div>
+          </div>
+        </div>
+        <nav>
+          <a href="#servicios">Servicios</a>
+          <a href="#portfolio">Portfolio</a>
+          <a href="#contacto" class="primary btn">Contacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Construyo sitios web y aplicaciones que hacen crecer tu negocio.</h1>
+        <p class="lead">Desarrollo front-end y back-end, tiendas en línea, landing pages convertidoras y mantenimiento. Entregas rápidas, código limpio y optimización para SEO.</p>
+        <div class="cta-group">
+          <button class="btn btn-primary" onclick="location.href='#contacto'">Solicitar presupuesto</button>
+          <button class="btn btn-ghost" onclick="openExample()">Ver ejemplo (mi trabajo)</button>
+        </div>
+
+        <div style="margin-top:18px;display:flex;gap:12px;flex-wrap:wrap">
+          <div class="tag">HTML</div>
+          <div class="tag">CSS</div>
+          <div class="tag">JavaScript</div>
+          <div class="tag">React</div>
+          <div class="tag">Node.js</div>
+        </div>
+
+      </div>
+
+      <aside class="card" style="display:flex;flex-direction:column;gap:12px">
+        <div>
+          <div style="font-size:13px;color:var(--muted)">Tarifa de proyectos</div>
+          <div style="font-weight:800;font-size:22px">Desde COP 300.000</div>
+          <div class="muted" style="font-size:13px">(landing page sencilla — presupuesto final según alcance)</div>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <div style="width:54px;height:54px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:800;color:#041022">JC</div>
+          <div>
+            <div style="font-weight:700">Juan Camilo Hernández</div>
+            <div class="muted" style="font-size:13px">Desarrollador Fullstack — Colombia</div>
+          </div>
+        </div>
+        <div style="margin-top:6px">
+          <a class="btn btn-primary" href="mailto:juancamilohernandez032@gmail.com">Enviar email</a>
+        </div>
+      </aside>
+    </section>
+
+    <section id="servicios">
+      <h2>Servicios</h2>
+      <p class="muted">Soluciones a medida para emprendimientos y empresas.</p>
+      <div class="services">
+        <div class="card service">
+          <h3>Desarrollo Web Responsivo</h3>
+          <p>Landing pages, sitios corporativos y tiendas online con enfoque en velocidad y accesibilidad.</p>
+        </div>
+        <div class="card service">
+          <h3>Aplicaciones Web</h3>
+          <p>SPAs con React, PWA o paneles administrativos con Node.js y bases de datos.</p>
+        </div>
+        <div class="card service">
+          <h3>Mantenimiento y SEO básico</h3>
+          <p>Actualizaciones, implementación de Google Analytics, optimización de carga y SEO on-page.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio">
+      <h2>Portfolio</h2>
+      <p class="muted">Algunos proyectos recientes. Reemplaza los elementos con tus enlaces/ capturas reales.</p>
+
+      <div class="portfolio-grid">
+        <!-- Placeholder items: reemplaza los hrefs o las imágenes por las tuyas -->
+        <div class="portfolio-item card">
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Proyecto 1">
+          <div class="portfolio-overlay">
+            <div>
+              <div style="font-weight:700">Tienda en línea</div>
+              <div style="font-size:13px" class="muted">E-commerce + pasarela de pago</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item card">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Proyecto 2">
+          <div class="portfolio-overlay">
+            <div>
+              <div style="font-weight:700">Landing de producto</div>
+              <div style="font-size:13px" class="muted">Alta conversión y formulario integrado</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portfolio-item card" id="example-project">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Ejemplo">
+          <div class="portfolio-overlay">
+            <div>
+              <div style="font-weight:700">Proyecto ejemplo</div>
+              <div style="font-size:13px" class="muted">Aquí aparecerá la página que me compartas como ejemplo</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="muted" style="font-size:13px">Consejo: cuando me pases el enlace, lo incrustaré aquí como captura y enlace directo (o un modal con vista previa).</p>
+    </section>
+
+    <section class="two-col">
+      <div class="card">
+        <h3>Sobre mí</h3>
+        <p class="muted">Soy desarrollador fullstack con experiencia en sitios para pequeñas empresas, tiendas online y herramientas internas. Trabajo con metodologías ágiles y entrego código documentado.</p>
+
+        <ul class="muted" style="margin-top:12px">
+          <li>Entrega en 1–3 semanas dependiendo del alcance</li>
+          <li>Soporte post-lanzamiento opcional</li>
+          <li>Pasarelas: comportamientos comunes en Colombia (PSE, pagos por tarjeta)</li>
+        </ul>
+      </div>
+
+      <div class="card" id="contacto">
+        <h3>Contacto</h3>
+        <form onsubmit="event.preventDefault(); sendMessage();">
+          <label for="name">Nombre</label>
+          <input id="name" placeholder="Tu nombre" required />
+
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="tu@correo.com" required />
+
+          <label for="message">Mensaje / Brief</label>
+          <textarea id="message" placeholder="Cuéntame tu proyecto, presupuesto y plazos"></textarea>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button class="btn btn-primary" type="submit">Enviar mensaje</button>
+            <a class="btn btn-ghost" href="https://wa.me/573000000000" target="_blank">WhatsApp</a>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Juan Camilo Hernández — Desarrollador Web · <span class="muted">Bogotá, Colombia</span></div>
+    </footer>
+  </div>
+
+  <div class="whatsapp">
+    <a href="https://wa.me/573000000000" target="_blank">WA</a>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function sendMessage(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email) return alert('Por favor completa nombre y email.');
+      // Aquí podrías conectar a un endpoint real (Netlify Functions, Formspree, etc.)
+      alert('Gracias ' + name + '! He recibido tu mensaje. Responderé pronto.');
+      document.querySelector('form').reset();
+    }
+
+    function openExample(){
+      const el = document.getElementById('example-project');
+      el.scrollIntoView({behavior:'smooth', block:'center'});
+      el.style.transform = 'scale(1.02)';
+      setTimeout(()=> el.style.transform = '', 600);
+    }
+
+    // función auxiliar para reemplazar el placeholder del proyecto con el enlace real
+    // uso: insertExample({imageUrl: 'https://...', title: 'Mi proyecto', url: 'https://...'})
+    function insertExample({imageUrl, title, url}){
+      const item = document.getElementById('example-project');
+      item.querySelector('img').src = imageUrl || item.querySelector('img').src;
+      item.querySelector('.portfolio-overlay div div').textContent = title || 'Proyecto ejemplo';
+
+      item.onclick = function(){
+        if(url) window.open(url, '_blank');
+      }
+      // añade un pequeño borde para destacarlo
+      item.style.boxShadow = '0 18px 40px rgba(3,7,18,0.8)';
+    }
+
+    // Ejemplo de uso (comenta o reemplaza con los datos reales que me envíes)
+    // insertExample({imageUrl:'https://cliente-azure.vercel.app/api/og', title:'Cliente Azure — Proyecto Real', url:'https://cliente-azure.vercel.app/'});
+  </script>
+</body>
+</html>
